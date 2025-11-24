@@ -1,0 +1,46 @@
+python-os/
+├── main.py
+├── packages/
+│   ├── calculator.py
+│   └── notepad.py
+import os
+import shutil
+
+def install_package(package_name):
+    source = f"packages/{package_name}.py"
+    target = f"installed/{package_name}.py"
+    if not os.path.exists(source):
+        print(f"Package '{package_name}' not found.")
+        return
+    os.makedirs("installed", exist_ok=True)
+    shutil.copy(source, target)
+    print(f"Installed '{package_name}'.")
+
+def shell():
+    print("Welcome to j o s!")
+    while True:
+        cmd = input("jOS> ")
+        if cmd.startswith("apt install "):
+            pkg = cmd.split("apt install ")[1]
+            install_package(pkg)
+        elif cmd == "exit":
+            break
+        else:
+            print("Unknown command:", cmd)
+
+if __name__ == "__main__":
+    shell()
+apt install calculator
+def start_package(package_name):
+    path = f"installed/{package_name}.py"
+    if not os.path.exists(path):
+        print(f"Package '{package_name}' is not installed.")
+        return
+    os.system(f"python {path}")
+elif cmd.startswith("apt start "):
+    pkg = cmd.split("apt start ")[1]
+    start_package(pkg)
+print("Welcome to Calculator!")
+a = int(input("Enter first number: "))
+b = int(input("Enter second number: "))
+print("Sum:", a + b)
